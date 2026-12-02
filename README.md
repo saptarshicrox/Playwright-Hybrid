@@ -110,3 +110,48 @@ Fail-Fast Validation (BASE_URL)
 
 • Enforces consistency: Ensures everyone on the team formats page objects, hooks, and assertions the same way.
 • Catches unused code: Flags unused variables, imports, or redundant async functions so test files stay clean as the suite grows.
+
+
+//  Why use dotenv?
+   Imagine you have a Playwright automation framework that runs against three environments:
+- QA: https://qa.example.com
+- Staging: https://staging.example.com
+- Production: https://example.com
+  Without dotenv, you might hardcode URLs and credentials into your test scripts.
+
+With dotenv, you can externalize these values and access them wherever needed.
+2. Installing dotenv
+   npm install dotenv
+
+
+3. Create a .env file
+   In your Playwright project root:
+
+.env
+BASE_URL=https://qa.example.com
+
+USERNAME=testuser
+PASSWORD=TestPassword123
+
+API_KEY=your_api_key
+ENV=QA
+
+
+This file stores configuration separately from your test code.
+4. Load dotenv in Playwright
+   There are two common approaches.
+
+Approach A: Load it in playwright.config.ts (recommended)
+import { defineConfig } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export default defineConfig({
+use: {
+baseURL: process.env.BASE_URL,
+},
+});
+
+
+Now Playwright can access the environment variables.
