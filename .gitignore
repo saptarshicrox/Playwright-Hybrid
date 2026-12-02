@@ -19,3 +19,6 @@ Gemfile.lock
 .idea/vcs.xml
 /.idea
 .env.*
+/playwright-report/
+/test-results
+

@@ -12,9 +12,10 @@ export class LoginPage {
     this.usernameInput = page.getByPlaceholder('Username');
     this.passwordInput = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.errorMessage = page.getByRole('heading', {
-      name: 'Epic sadface: Sorry, this user has been locked out.',
-    });
+    this.errorMessage = page.getByText(
+      'Epic sadface: Sorry, this user has been locked out.',
+      { exact: true },
+    );
   }
 
   async open(): Promise<void> {

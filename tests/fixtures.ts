@@ -1,9 +1,14 @@
 import { test as base } from '@playwright/test';
-import { loadEnv } from '../src/core/env';
 import { InventoryPage } from '../src/pages/inventory.page';
 import { LoginPage } from '../src/pages/login.page';
 
-const config = loadEnv();
+function requiredEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+}
 
 interface Fixtures {
   loginPage: LoginPage;
@@ -22,14 +27,16 @@ export const test = base.extend<Fixtures>({
     await use(new InventoryPage(page));
   },
   sauceUsers: async ({}, use) => {
+    const password = requiredEnv('SAUCE_PASSWORD');
+
     await use({
       standard: {
-        username: config.sauceUser,
-        password: config.saucePassword,
+        username: requiredEnv('SAUCE_USER'),
+        password,
       },
       lockedOut: {
-        username: config.sauceLockedUser,
-        password: config.saucePassword,
+        username: requiredEnv('SAUCE_LOCKED_USER'),
+        password,
       },
     });
   },

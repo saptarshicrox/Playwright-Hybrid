@@ -155,3 +155,8 @@ baseURL: process.env.BASE_URL,
 
 
 Now Playwright can access the environment variables.
+
+
+
+Refer to environment-and-login.md for more details on setting up your .env file and using environment variables in your Playwright tests.
+Refer to test-execution-guide.md for instructions on running tests against different environments and inspecting test results.
