@@ -21,4 +21,5 @@ Gemfile.lock
 .env.*
 /playwright-report/
 /test-results
+playwright-report
 
