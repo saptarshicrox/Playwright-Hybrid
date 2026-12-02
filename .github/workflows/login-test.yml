@@ -2,7 +2,6 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +14,6 @@ jobs:
 
     env:
       TEST_ENV: dev
-      BASE_URL: https://www.saucedemo.com/
       ACTIONS_SAUCE_USER: standard_user
       ACTIONS_SAUCE_LOCKED_USER: locked_out_user
       ACTIONS_SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
