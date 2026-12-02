@@ -3,10 +3,14 @@ import { InventoryPage } from '../src/pages/inventory.page';
 import { LoginPage } from '../src/pages/login.page';
 
 function requiredEnv(name: string): string {
-  const value = process.env[name];
+  const value = process.env[`ACTIONS_${name}`] || process.env[name];
+
   if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
+    throw new Error(
+      `Missing required environment variable: ACTIONS_${name} or ${name}`,
+    );
   }
+
   return value;
 }
 
